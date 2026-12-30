@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duka POS</title>
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#14508c">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><b id="shopname">Duka POS</b><span id="today"></span></header>
+<div id="alert" hidden></div>
+<div id="dueAlert" hidden></div>
+<main>
+<section id="sell">
+  <button class="big" id="scanBtn">Scan QR sticker</button>
+  <div id="camera" hidden><video id="video" playsinline muted></video><p id="scanMsg">Point at a sticker</p><button id="torchBtn" hidden>Light on / off</button> <button id="stopBtn">Close camera</button></div>
+  <input id="find" placeholder="Or type an item name" autocomplete="off">
+  <div id="results"></div>
+  <h2>Cart</h2>
+  <div id="cart"></div>
+  <div class="total"><span>Total</span><b id="total">0</b></div>
+  <label>Cash received (optional)<input id="paid" type="number" inputmode="decimal" min="0"></label>
+  <p id="change"></p>
+  <div class="two"><button class="pay" data-m="Cash">Paid by Cash</button><button class="pay" data-m="M-Pesa">Paid by M-Pesa</button></div>
+  <button id="creditBtn" class="big credit">Give on credit</button>
+</section>
+<section id="stock" hidden>
+  <button class="big" id="addBtn">+ Add new item</button>
+  <input id="stockFind" placeholder="Search stock">
+  <div id="stockList"></div>
+</section>
+<section id="debts" hidden>
+  <input id="debtFind" placeholder="Search customer or phone">
+  <div id="debtList"></div>
+</section>
+<section id="reports" hidden>
+  <label>Day<input type="date" id="day"></label>
+  <div id="report"></div>
+</section>
+<section id="stickers" hidden>
+  <div class="controls">
+    <p>Set how many stickers you want for each item, then print or save as PDF. An Each sticker is 1 cm × 1 cm. Stickers are grouped under the item name so you can tell them apart.</p>
+    <div class="two"><button id="allOne">1 of each</button><button id="allStock">Match stock</button></div>
+    <div id="pick"></div>
+    <button class="big" id="printBtn">Print / Save as PDF</button>
+  </div>
+  <div id="sheet"></div>
+</section>
+<section id="more" hidden>
+  <label>Shop name<input id="nameInput" maxlength="30"></label>
+  <h2>Add many items at once</h2>
+  <p>One item per line: name, buying price, selling price, stock, alert level</p>
+  <textarea id="bulk" rows="6" placeholder="Sugar 1kg,140,170,30,5&#10;Bar soap,90,120,24,6"></textarea>
+  <button id="bulkBtn">Add these items</button>
+  <h2>Backup</h2>
+  <p>Download a backup often and send it to yourself. It saves you if the phone is lost.</p>
+  <p id="lastBackup"></p>
+  <button id="backupBtn">Download backup</button>
+  <label>Restore from a backup file (replaces everything)<input type="file" id="restore" accept=".json"></label>
+</section>
+</main>
+<nav>
+  <button data-tab="sell" class="on">Sell</button><button data-tab="stock">Stock<i id="badge" hidden></i></button>
+  <button data-tab="debts">Credit<i id="debtBadge" hidden></i></button><button data-tab="reports">Income</button><button data-tab="stickers">Stickers</button><button data-tab="more">More</button>
+</nav>
+<dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<script src="qrcode.js"></script>
+<script src="jsQR.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
